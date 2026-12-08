@@ -1,5 +1,7 @@
 # Call Spam Blocker
 
+[Documentação em português brasileiro](README.pt-BR.md)
+
 Native Android app that rejects eligible incoming calls from visible numbers outside the device's contacts. It does not depend on spam reputation, so a recognized business is still rejected when its number is not a saved contact. Android 10 or newer is required.
 
 ## Install an APK
