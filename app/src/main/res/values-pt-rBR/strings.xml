@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name">Bloqueador de Chamadas</string>
+    <string name="tagline">Seus contatos podem ligar. Suas notificações continuam.</string>
+    <string name="status_loading">Verificando configuração…</string>
+    <string name="status_enabled">Filtro de números visíveis ativado</string>
+    <string name="status_paused">Filtro pausado</string>
+    <string name="status_setup">Configuração necessária</string>
+    <string name="status_unsupported">Filtro de chamadas indisponível neste aparelho</string>
+    <string name="status_detail">Rejeita números visíveis fora dos contatos, mesmo de empresas reconhecidas. Funciona com esta tela fechada.</string>
+    <string name="enable">Ativar filtro</string>
+    <string name="pause">Pausar filtro</string>
+    <string name="activate_title">Permitir somente contatos salvos?</string>
+    <string name="activate_message">Chamadas legítimas de números não salvos, incluindo entregas e consultórios, também serão rejeitadas. Selecione este app para identificação e filtro de chamadas na próxima tela do sistema. Isso pode substituir seu filtro atual, mas mantém seu aplicativo Telefone.\n\nNúmeros ocultos não são cobertos por este app.</string>
+    <string name="continue_action">Continuar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="hidden_title">Números ocultos: configuração adicional</string>
+    <string name="hidden_summary">Chamadas privadas precisam de uma opção separada no app Telefone. Este app não verifica nem registra esses bloqueios.</string>
+    <string name="how_it_works">Como funciona e privacidade</string>
+    <string name="hidden_detail">O Android não envia chamadas privadas ou sem identificação para este app. No Telefone Samsung, abra ⋮ → Configurações → Bloquear números e ative o bloqueio de desconhecidos/privados. Os nomes variam conforme a versão.\n\nNão conseguimos verificar essa opção nem registrar chamadas rejeitadas por ela. A proteção completa não está verificada.</string>
+    <string name="open_call_settings">Abrir configurações de chamadas</string>
+    <string name="settings_unavailable">Abra o app Telefone → ⋮ → Configurações → Bloquear números.</string>
+    <string name="background_title">Filtro leve em segundo plano</string>
+    <string name="background_detail">O Android inicia o filtro quando uma chamada chega. Não precisa de Internet, serviço permanente ou acesso às notificações. Mantenha este app selecionado para filtrar chamadas. Forçar a parada ou desativá-lo pode interromper o filtro; reabra e confira a configuração. O funcionamento após reiniciar deve ser testado depois do primeiro desbloqueio no seu aparelho.</string>
+    <string name="history_title">Rejeições recentes</string>
+    <plurals name="today_count">
+        <item quantity="one">%1$d rejeição registrada hoje</item>
+        <item quantity="many">%1$d rejeições registradas hoje</item>
+        <item quantity="other">%1$d rejeições registradas hoje</item>
+    </plurals>
+    <string name="history_row_detail">%1$s · Número fora dos contatos</string>
+    <string name="history_detail">Pedidos de rejeição enviados ao Android. Armazenados só aqui por 30 dias, até 1.000 registros. O histórico pode ter lacunas.</string>
+    <string name="empty_history">Nenhuma rejeição registrada ainda.</string>
+    <string name="history_error">Não foi possível carregar o histórico. O filtro funciona independentemente desta lista.</string>
+    <string name="refresh">Atualizar histórico</string>
+    <string name="clear_history">Limpar histórico</string>
+    <string name="clear_message">Excluir todos os registros deste app? O histórico separado do Android não será alterado.</string>
+    <string name="delete">Excluir</string>
+    <string name="add_contact">Adicionar aos contatos</string>
+    <string name="not_in_contacts">Número fora dos contatos</string>
+    <string name="unknown_number">Número desconhecido</string>
+    <string name="row_description">%1$s. %2$s. Número fora dos contatos. Toque para opções.</string>
+    <string name="operation_failed">Não foi possível salvar a alteração. Tente novamente.</string>
+    <string name="role_failed">A função de filtro não foi concedida. O bloqueio permanece indisponível.</string>
+    <string name="contact_unavailable">Nenhum editor de contatos disponível.</string>
+    <string name="privacy">Sem Internet · Sem conta · Sem envio de contatos</string>
+</resources>

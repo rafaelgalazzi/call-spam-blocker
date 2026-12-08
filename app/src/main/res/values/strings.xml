@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">Call Spam Blocker</string>
+    <string name="tagline">Your contacts can call. Your notifications stay on.</string>
+    <string name="status_loading">Checking setup…</string>
+    <string name="status_enabled">Visible-number filter enabled</string>
+    <string name="status_paused">Filtering paused</string>
+    <string name="status_setup">Setup required</string>
+    <string name="status_unsupported">Call screening unavailable on this device</string>
+    <string name="status_detail">Rejects visible numbers outside your contacts, even when recognized as a business. Works with this screen closed.</string>
+    <string name="enable">Enable filtering</string>
+    <string name="pause">Pause filtering</string>
+    <string name="activate_title">Allow only saved contacts?</string>
+    <string name="activate_message">Legitimate unsaved callers, including deliveries and medical offices, will also be rejected. Select this app for caller ID and spam screening in the next system screen. This may replace your current screening provider, but keeps your phone app.\n\nHidden numbers are not covered by this app.</string>
+    <string name="continue_action">Continue</string>
+    <string name="cancel">Cancel</string>
+    <string name="hidden_title">Hidden numbers: additional setup needed</string>
+    <string name="hidden_summary">Private calls need a separate setting in your Phone app. This app cannot verify or record those blocks.</string>
+    <string name="how_it_works">How it works and privacy</string>
+    <string name="hidden_detail">Android does not send private or unidentified calls to this app. In Samsung Phone, open ⋮ → Settings → Block numbers and enable unknown/private-number blocking. Labels vary by version.\n\nWe cannot verify that setting or record calls rejected there. Full protection is not verified.</string>
+    <string name="open_call_settings">Open phone settings</string>
+    <string name="settings_unavailable">Open the Phone app → ⋮ → Settings → Block numbers.</string>
+    <string name="background_title">Lightweight background filtering</string>
+    <string name="background_detail">Android starts the filter when a call arrives. No Internet, permanent service, or notification access is needed. Keep this app selected for call screening. Force-stopping or disabling it can interrupt filtering; reopen it and check setup. Reboot behavior must be tested after first unlock on your device.</string>
+    <string name="history_title">Recent rejections</string>
+    <plurals name="today_count">
+        <item quantity="one">%1$d rejection recorded today</item>
+        <item quantity="other">%1$d rejections recorded today</item>
+    </plurals>
+    <string name="history_row_detail">%1$s · Number not in contacts</string>
+    <string name="history_detail">Rejection requests sent to Android. Stored only here for 30 days, up to 1,000 entries. Logging is best effort.</string>
+    <string name="empty_history">No recorded rejections yet.</string>
+    <string name="history_error">Could not load history. The filter works independently of this list.</string>
+    <string name="refresh">Refresh history</string>
+    <string name="clear_history">Clear history</string>
+    <string name="clear_message">Delete all entries in this app? Android’s separate call log will not change.</string>
+    <string name="delete">Delete</string>
+    <string name="add_contact">Add to contacts</string>
+    <string name="not_in_contacts">Number not in contacts</string>
+    <string name="unknown_number">Unknown number</string>
+    <string name="row_description">%1$s. %2$s. Number not in contacts. Tap for options.</string>
+    <string name="operation_failed">Could not save the change. Please try again.</string>
+    <string name="role_failed">The screening role was not granted. Filtering remains unavailable.</string>
+    <string name="contact_unavailable">No contact editor is available.</string>
+    <string name="privacy">Offline · No account · No contact uploads</string>
+</resources>
