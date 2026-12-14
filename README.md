@@ -40,6 +40,8 @@ Android Studio can also open the root folder. `assembleDebug` produces a signed 
 
 ## Behavior and limits
 
+History shows up to 10 calls per page, newest first. Use **Previous** and **Next** below the list. Today's count and **Clear history** apply across all pages.
+
 - Android binds the screening service when needed, including when the UI is closed. No permanent service, polling, wake lock, boot receiver, or notification is required. Idle worker threads time out after ten seconds.
 - The manifest requests no runtime permissions. In particular, it deliberately omits `READ_CONTACTS`: Android excludes contact calls before invoking the service. Do not add that permission without redesigning the policy.
 - Settings are read off the main thread. A one-second fallback allows the call if the setting cannot be read in time. Android's own deadline is five seconds. This favors not losing calls on internal failures rather than claiming infallible blocking.

@@ -35,6 +35,12 @@ class MainActivity : Activity() {
     private lateinit var historyMessage: TextView
     private lateinit var clear: Button
     private val adapter = HistoryAdapter()
+    private var historyRows = emptyList<Rejection>()
+    private var page = 0
+    private lateinit var pager: LinearLayout
+    private lateinit var previous: Button
+    private lateinit var next: Button
+    private lateinit var pageLabel: TextView
     private var enabled = false
     private var busy = false
     private var resumed = false
@@ -44,6 +50,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        page = savedInstanceState?.getInt("historyPage") ?: 0
         pendingEnable = savedInstanceState?.getBoolean("pendingEnable") ?: false
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -120,6 +127,24 @@ class MainActivity : Activity() {
         historyMessage = label(R.string.empty_history).apply { visibility = View.GONE }
         header.addView(historyMessage)
         list.addHeaderView(header, null, false)
+        pager = LinearLayout(this).apply {
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            visibility = View.GONE
+        }
+        fun navigate(delta: Int) {
+            showPage(page + delta)
+            list.setSelection(list.headerViewsCount)
+        }
+        previous = action(R.string.previous_page) { navigate(-1) }
+        next = action(R.string.next_page) { navigate(1) }
+        pageLabel = label(R.string.status_loading, 14f).apply {
+            gravity = android.view.Gravity.CENTER
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        }
+        for (control in listOf(previous, pageLabel, next)) {
+            pager.addView(control, LinearLayout.LayoutParams(0, -2, 1f))
+        }
+        list.addFooterView(pager, null, false)
         list.adapter = adapter
         list.setOnItemClickListener { _, _, position, _ ->
             adapter.entries.getOrNull(position - list.headerViewsCount)?.let(::showEntry)
@@ -144,6 +169,7 @@ class MainActivity : Activity() {
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
+        outState.putInt("historyPage", page)
         outState.putBoolean("pendingEnable", pendingEnable)
         super.onSaveInstanceState(outState)
     }
@@ -165,6 +191,19 @@ class MainActivity : Activity() {
         toggle.isEnabled = available && !busy
     }
 
+    private fun showPage(requested: Int) {
+        val size = 10
+        val last = (historyRows.size - 1).coerceAtLeast(0) / size
+        page = requested.coerceIn(0, last)
+        val start = page * size
+        adapter.entries = historyRows.subList(start, minOf(start + size, historyRows.size))
+        previous.isEnabled = page > 0
+        next.isEnabled = page < last
+        pageLabel.text = getString(R.string.history_page, page + 1, last + 1)
+        pager.visibility = if (last > 0) View.VISIBLE else View.GONE
+        adapter.notifyDataSetChanged()
+    }
+
     private fun refresh() {
         val generation = ++refreshGeneration
         app.storageExecutor.execute {
@@ -178,12 +217,12 @@ class MainActivity : Activity() {
             val history = runCatching { app.history.recent() }
             runOnUiThread {
                 if (!resumed || generation != refreshGeneration) return@runOnUiThread
-                adapter.entries = history.getOrDefault(emptyList())
-                adapter.notifyDataSetChanged()
+                historyRows = history.getOrDefault(emptyList())
+                showPage(page)
                 clear.isEnabled = adapter.entries.isNotEmpty()
                 val start = LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
                 val end = LocalDate.now().plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
-                val count = adapter.entries.count { it.observedAt >= start && it.observedAt < end }
+                val count = historyRows.count { it.observedAt >= start && it.observedAt < end }
                 today.text = if (history.isSuccess) resources.getQuantityString(R.plurals.today_count, count, count) else "—"
                 historyMessage.visibility = if (adapter.entries.isEmpty()) View.VISIBLE else View.GONE
                 historyMessage.setText(if (history.isFailure) R.string.history_error else R.string.empty_history)

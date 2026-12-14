@@ -29,6 +29,8 @@ Os APKs de desenvolvimento e de instalação usam chaves diferentes. Para trocar
 
 ## Usar o aplicativo
 
+O histórico mostra até 10 chamadas por página, das mais recentes para as mais antigas. Use **Anterior** e **Próxima** no fim da lista. O total de hoje inclui todas as páginas. **Limpar histórico** apaga os registros de todas as páginas.
+
 | Recurso | Como funciona |
 | --- | --- |
 | Ativar filtro | Rejeita chamadas elegíveis de números visíveis fora da agenda, após conceder a função de filtro no Android |
